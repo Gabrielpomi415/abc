@@ -1,0 +1,486 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Grêmio FBPA | X (Simulação)</title>
+    
+    <style>
+        :root {
+            --x-bg: #000000;
+            --x-text: #D9D9D9;
+            --x-secondary-text: #71767B;
+            --x-border: #2F3336;
+            --x-primary-blue: #1DA1F2; 
+            --x-dark-element: #16181C;
+            --x-verification-bg: #15202b; 
+            --x-verification-text: #17BF63;
+            --gremio-follow-bg: #D9D9D9; 
+            --gremio-follow-text: #000000;
+        }
+
+        body {
+            background-color: var(--x-bg);
+            color: var(--x-text);
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            margin: 0;
+            padding: 0;
+        }
+
+        .x-layout {
+            display: flex;
+            max-width: 1400px;
+            margin: 0 auto;
+            justify-content: center;
+        }
+
+        /* --- Sidebar Esquerda (Navegação) --- */
+        .x-sidebar-left {
+            width: 250px;
+            padding: 20px 0;
+            border-right: 1px solid var(--x-border);
+            position: sticky;
+            top: 0;
+            height: 100vh;
+        }
+        .nav-item {
+            padding: 12px 16px;
+            font-size: 20px;
+            font-weight: 500;
+            color: var(--x-text);
+            text-decoration: none;
+            display: block;
+            border-radius: 9999px;
+            margin: 4px 0;
+        }
+
+        /* --- Conteúdo Principal (Perfil) --- */
+        .x-main-content {
+            flex-grow: 1;
+            max-width: 600px;
+            border-right: 1px solid var(--x-border);
+            min-height: 100vh;
+        }
+
+        .profile-page-header {
+            border-bottom: 1px solid var(--x-border);
+        }
+
+        /* BANNER (JÁ ATUALIZADO) */
+        .header-banner {
+            background-image: url('https://pbs.twimg.com/profile_banners/20237983/1757689208/1500x500'); 
+            background-color: #2D333A; 
+            background-size: cover; 
+            background-position: center top; 
+            height: 200px;
+            position: relative;
+            display: flex;
+            align-items: flex-end;
+            padding: 16px;
+        }
+
+        .banner-text-overlay {
+            color: white;
+            font-size: 20px;
+            font-weight: bold;
+            text-shadow: 1px 1px 3px rgba(0, 0, 0, 0.8);
+        }
+
+        .profile-info-section {
+            padding: 16px;
+            position: relative;
+        }
+
+        .profile-avatar-wrapper {
+            margin-top: -80px; 
+            border-radius: 50%;
+            padding: 4px;
+            background-color: var(--x-bg);
+            display: inline-block;
+        }
+        
+        /* ================================================= */
+        /* === ALTERAÇÃO FEITA AQUI (Foto de Perfil) === */
+        /* ================================================= */
+        .profile-avatar {
+            width: 120px;
+            height: 120px;
+            border-radius: 50%;
+            background-image: url('https://pbs.twimg.com/profile_images/1863649346463334400/7Wl2vM4o_400x400.jpg'); 
+            background-size: cover;
+            background-color: white; /* Cor de fundo caso a imagem não carregue */
+            border: 4px solid var(--x-bg);
+        }
+        /* ================================================= */
+
+        .follow-button {
+            position: absolute;
+            top: 16px;
+            right: 16px;
+            padding: 8px 16px;
+            border-radius: 9999px;
+            font-weight: bold;
+            cursor: pointer;
+            background-color: var(--gremio-follow-bg);
+            color: var(--gremio-follow-text);
+            border: 1px solid var(--x-border);
+            font-size: 15px;
+            transition: opacity 0.2s;
+        }
+
+        .profile-details h1 {
+            font-size: 24px;
+            font-weight: 800;
+            margin: 4px 0 0 0;
+        }
+
+        .profile-details .handle {
+            color: var(--x-secondary-text);
+            display: block;
+            margin-bottom: 8px;
+        }
+
+        .profile-details .description {
+            line-height: 1.3;
+            margin-top: 10px;
+            font-size: 15px;
+        }
+        .profile-details a {
+            color: var(--x-primary-blue);
+            text-decoration: none;
+        }
+        
+        .profile-meta-line {
+            display: flex;
+            align-items: center;
+            color: var(--x-secondary-text);
+            font-size: 15px;
+            margin-top: 8px;
+        }
+        .profile-meta-line span {
+            margin-right: 20px;
+        }
+
+        .profile-details .stats {
+            margin-top: 10px;
+        }
+        .profile-details .stats span {
+            margin-right: 15px;
+            font-weight: bold;
+            font-size: 15px;
+        }
+        .profile-details .stats span:before {
+            content: attr(data-label);
+            color: var(--x-secondary-text);
+            font-weight: normal;
+            margin-right: 4px;
+        }
+
+        /* Caixa de Verificação */
+        .verification-prompt {
+            background-color: var(--x-dark-element);
+            border-top: 1px solid var(--x-border);
+            border-bottom: 1px solid var(--x-border);
+            padding: 16px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .verification-prompt strong {
+            color: var(--x-verification-text);
+        }
+
+        .get-verified-button {
+            background-color: transparent;
+            border: 1px solid var(--x-text);
+            color: var(--x-text);
+            padding: 8px 16px;
+            border-radius: 9999px;
+            font-weight: bold;
+            cursor: pointer;
+            font-size: 15px;
+        }
+
+        /* Abas (Tabs) */
+        .profile-tabs {
+            display: flex;
+            justify-content: space-around;
+            border-bottom: 1px solid var(--x-border);
+        }
+
+        .profile-tabs .tab {
+            flex: 1;
+            text-align: center;
+            padding: 16px 0;
+            text-decoration: none;
+            color: var(--x-secondary-text);
+            font-weight: 600;
+            position: relative;
+            transition: background-color 0.2s;
+        }
+
+        .profile-tabs .tab:hover {
+            background-color: rgba(255, 255, 255, 0.05);
+        }
+
+        .profile-tabs .tab.active {
+            color: var(--x-text);
+        }
+
+        .profile-tabs .tab.active::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 56px;
+            height: 4px;
+            background-color: var(--x-primary-blue);
+            border-radius: 2px;
+        }
+
+        /* --- Sidebar Direita (Tendências/Sugestões) --- */
+        .x-sidebar-right {
+            width: 350px;
+            padding: 10px 0;
+        }
+        
+        /* Barra de Busca */
+        .search-bar {
+            padding: 10px 20px;
+            position: sticky;
+            top: 0;
+            z-index: 10;
+            background-color: var(--x-bg);
+        }
+        .search-bar input {
+            width: 100%;
+            padding: 10px 20px 10px 50px; 
+            border-radius: 9999px;
+            border: none;
+            background-color: var(--x-dark-element);
+            color: var(--x-text);
+            font-size: 15px;
+            box-sizing: border-box;
+            background-image: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="%2371767B" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather feather-search"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>');
+            background-repeat: no-repeat;
+            background-position: 15px center;
+        }
+        
+        .right-sidebar-section {
+            background-color: var(--x-dark-element);
+            border-radius: 16px;
+            margin-bottom: 16px;
+            padding: 12px 0;
+            margin-right: 20px;
+        }
+
+        .right-sidebar-section h2 {
+            font-size: 20px;
+            font-weight: 800;
+            padding: 0 16px 8px;
+            margin: 0;
+        }
+
+        .sidebar-list-item {
+            display: flex;
+            align-items: center;
+            padding: 12px 16px;
+            cursor: pointer;
+            transition: background-color 0.2s;
+        }
+
+        .sidebar-list-item:hover {
+            background-color: rgba(255, 255, 255, 0.05);
+        }
+
+        .list-info {
+            flex-grow: 1;
+            margin-right: 10px;
+        }
+        .list-info span, .list-info p {
+            color: var(--x-secondary-text);
+            display: block;
+            font-size: 14px;
+            margin: 0;
+        }
+        .list-info strong {
+            font-weight: bold;
+            color: var(--x-text);
+            font-size: 15px;
+        }
+        .follow-btn-small {
+            padding: 6px 14px;
+            border-radius: 9999px;
+            background-color: var(--x-text);
+            color: var(--x-bg);
+            border: none;
+            font-weight: bold;
+            cursor: pointer;
+            font-size: 15px;
+        }
+
+    </style>
+</head>
+<body>
+
+<div class="x-layout">
+    
+    <nav class="x-sidebar-left">
+        <a href="#" class="nav-item">🏠 Home</a>
+        <a href="#" class="nav-item">🔍 Explore</a>
+        <a href="#" class="nav-item">🔔 Notifications</a>
+        <a href="#" class="nav-item">✉️ Messages</a>
+        <a href="#" class="nav-item">🔖 Bookmarks</a>
+        <a href="#" class="nav-item">💼 Jobs</a>
+        <a href="#" class="nav-item">👥 Communities</a>
+        <a href="#" class="nav-item">X Premium</a>
+        <a href="#" class="nav-item">✔️ Verified Orgs</a>
+        <a href="#" class="nav-item">👤 Profile</a>
+        <a href="#" class="nav-item">••• More</a>
+    </nav>
+
+    <div class="x-main-content">
+        
+        <div class="profile-page-header">
+            
+            <div class="header-banner">
+                <div class="banner-text-overlay">
+                    Veste a força do<br>
+                    **PAMPA**
+                </div>
+            </div>
+
+            <div class="profile-info-section">
+                <div class="profile-avatar-wrapper">
+                    <div class="profile-avatar" title="Nova Foto de Perfil do Grêmio"></div>
+                </div>
+                <button class="follow-button">Follow</button>
+
+                <div class="profile-details">
+                    <h1>Grêmio FBPA</h1>
+                    <span class="handle">@Gremio</span>
+                    <p class="description">
+                        Twitter oficial do Grêmio FBPA - <a href="http://facebook.com/gremio">facebook.com/gremio</a> • <a href="http://instagram.com/gremio">instagram.com/gremio</a> • <a href="http://youtube.com/gremio">youtube.com/gremio</a>
+                    </p>
+                    <div class="profile-meta-line">
+                        <span>Sports, Fitness & Recreation</span>
+                        <span>📍 Porto Alegre-RS</span>
+                        <span>🔗 <a href="http://gremio.net">gremio.net</a></span>
+                    </div>
+                    <div class="profile-meta-line">
+                        <span>🗓️ Joined February 2009</span>
+                    </div>
+
+                    <div class="stats">
+                        <span data-label="Following">142</span>
+                        <span data-label="Followers">3M</span>
+                        <span style="font-weight: normal; margin-left: 5px;">Followed by TNT Sports BR</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="verification-prompt">
+            <div class="prompt-text">
+                <strong>@OliveiraDe4508</strong>, you aren't verified yet
+            </div>
+            <button class="get-verified-button">Get Verified</button>
+        </div>
+
+        <nav class="profile-tabs">
+            <a href="#" class="tab active">Posts</a>
+            <a href="#" class="tab">Replies</a>
+            <a href="#" class="tab">Highlights</a>
+            <a href="#" class="tab">Media</a>
+        </nav>
+
+        <div class="post-placeholder">
+            <p>Grêmio FBPA @Gremio · 44m</p>
+            <p style="color: var(--x-text);">Placeholder para o conteúdo do primeiro post.</p>
+        </div>
+
+    </div>
+
+    <aside class="x-sidebar-right">
+        
+        <div class="search-bar">
+            <input type="text" placeholder="Search X">
+        </div>
+
+        <div class="right-sidebar-section you-might-like">
+            <h2>You might like</h2>
+            
+            <div class="sidebar-list-item">
+                <div class="list-info">
+                    <strong>Bitello</strong>
+                    <span>@Bitello_00</span>
+                </div>
+                <button class="follow-btn-small">Follow</button>
+            </div>
+            
+            <div class="sidebar-list-item">
+                <div class="list-info">
+                    <strong>Arena do Grêmio</strong>
+                    <span>@todosnaarena</span>
+                </div>
+                <button class="follow-btn-small">Follow</button>
+            </div>
+            
+            <div class="sidebar-list-item">
+                <div class="list-info">
+                    <strong>Portal do Gremista</strong>
+                    <span>@pdgremista</span>
+                </div>
+                <button class="follow-btn-small">Follow</button>
+            </div>
+            
+            <div class="sidebar-list-item">
+                <p style="color: var(--x-primary-blue); margin: 0;">Show more</p>
+            </div>
+        </div>
+
+        <div class="right-sidebar-section whats-happening">
+            <h2>What's happening</h2>
+            
+            <div class="sidebar-list-item">
+                <div class="list-info">
+                    <p>Trending in Brazil</p>
+                    <strong>#TribulationisSoon</strong>
+                </div>
+            </div>
+            
+            <div class="sidebar-list-item">
+                <div class="list-info">
+                    <p>Trending in Brazil</p>
+                    <strong>PAULINHO É O GOLPE</strong>
+                    <span>39.8K posts</span>
+                </div>
+            </div>
+            
+            <div class="sidebar-list-item">
+                <div class="list-info">
+                    <p>Trending</p>
+                    <strong>#20AnosdeCrespusculo</strong>
+                </div>
+            </div>
+            
+             <div class="sidebar-list-item">
+                <div class="list-info">
+                    <p>Trending in Brazil</p>
+                    <strong>MIKAELA</strong>
+                    <span>2,355 posts</span>
+                </div>
+            </div>
+
+            <div class="sidebar-list-item">
+                <p style="color: var(--x-primary-blue); margin: 0;">Show more</p>
+            </div>
+        </div>
+        
+    </aside>
+</div>
+
+</body>
+</html>
